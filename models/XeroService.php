@@ -64,6 +64,7 @@ class XeroService
     /**
      * Exchange an authorization code for tokens, fetch the connected tenant,
      * and persist the connection. Called from the OAuth callback.
+     * @return array<string, mixed>
      */
     public function completeAuthorization(string $code): array
     {
@@ -88,6 +89,7 @@ class XeroService
 
     /**
      * The currently connected tenant (organisation), or null if never connected.
+     * @return array<string, mixed>|null
      */
     public function getConnection(): ?array
     {
@@ -112,6 +114,7 @@ class XeroService
      * it's expired or close to it.
      *
      * @throws \Exception If Xero has never been connected
+     * @return array<string, mixed>
      */
     private function ensureValidAccessToken(): array
     {
@@ -171,6 +174,8 @@ class XeroService
 
     /**
      * Exchange a code or refresh token for a new access/refresh token pair.
+     * @param array<string, mixed> $parameters
+     * @return array<string, mixed>
      */
     private function requestToken(array $parameters): array
     {
@@ -205,6 +210,7 @@ class XeroService
     /**
      * The list of tenants (organisations) this token can access. This app
      * only ever connects one, so the first connection is used.
+     * @return array<string, mixed>
      */
     private function fetchTenant(string $accessToken): array
     {
@@ -263,8 +269,8 @@ class XeroService
     /**
      * Create an AUTHORISED sales invoice (ACCREC) for a contact.
      *
-     * @param array $lineItems Each item: ['description', 'quantity', 'unitAmount', 'accountCode']
-     * @return array ['invoiceId', 'invoiceNumber']
+     * @param list<array<string, mixed>> $lineItems Each item: ['description', 'quantity', 'unitAmount', 'accountCode']
+     * @return array<string, mixed> ['invoiceId', 'invoiceNumber']
      */
     public function createInvoice(
         string $contactId,
@@ -303,6 +309,7 @@ class XeroService
 
     /**
      * Confirm the connection still works by fetching the organisation.
+     * @return array<string, mixed>
      */
     public function testConnection(): array
     {
@@ -328,6 +335,8 @@ class XeroService
      * access token first if it's about to expire.
      *
      * @throws \Exception On curl failure, malformed JSON, or an API error
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
      */
     private function callApi(string $method, string $path, ?array $body = null): array
     {
@@ -380,6 +389,7 @@ class XeroService
     /**
      * Xero puts validation failures in a nested ValidationErrors array on the
      * first element, rather than a single top-level message.
+     * @param array<string, mixed>|null $decoded
      */
     private function extractErrorMessage(?array $decoded): ?string
     {

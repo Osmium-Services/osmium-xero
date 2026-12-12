@@ -27,6 +27,7 @@ class XeroUnsyncedTest extends DatabaseTestCase
         if (!$tablesExist) $this->markTestSkipped('The Xero tables are not installed');
     }
 
+    /** @param array<string, mixed> $overrides */
     private function order(string $suffix, string $status, string $paidAt, array $overrides = []): int
     {
         $prefix = $this->db->tablePrefix();

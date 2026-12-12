@@ -100,7 +100,7 @@ class XeroController extends AdminController
     /**
      * Action endpoint - disconnect and test_connection.
      */
-    public function action()
+    public function action(): void
     {
         \header('Content-Type: application/json');
 
