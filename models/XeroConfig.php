@@ -14,9 +14,11 @@ namespace Osmium\Services\Xero\Models;
  */
 class XeroConfig
 {
+    /** @var ?\stdClass */
     private static ?object $config = null;
     private static string $configPath = 'app/config/services/xero.json.php';
 
+    /** @return \stdClass */
     public static function get(): object
     {
         $configLoaded = self::$config !== null;
@@ -28,7 +30,7 @@ class XeroConfig
             return self::$config;
         }
 
-        $content = \file_get_contents(self::$configPath);
+        $content = \file_get_contents(self::$configPath) ?: '';
         $jsonStart = \strpos(haystack: $content, needle: '{');
 
         $noJsonFound = $jsonStart === false;
@@ -78,6 +80,7 @@ class XeroConfig
         );
     }
 
+    /** @return \stdClass */
     private static function defaults(): object
     {
         return (object) [

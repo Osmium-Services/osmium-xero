@@ -194,7 +194,7 @@ class XeroService
         $response = \curl_exec($ch);
         $curlError = \curl_error($ch);
 
-        if ($curlError) throw new \Exception("Xero token request curl error: {$curlError}");
+        if ($curlError || !\is_string($response)) throw new \Exception("Xero token request curl error: {$curlError}");
 
         $decoded = \json_decode(json: $response, associative: true);
 
@@ -226,7 +226,7 @@ class XeroService
         $response = \curl_exec($ch);
         $curlError = \curl_error($ch);
 
-        if ($curlError) throw new \Exception("Xero connections request curl error: {$curlError}");
+        if ($curlError || !\is_string($response)) throw new \Exception("Xero connections request curl error: {$curlError}");
 
         $connections = \json_decode(json: $response, associative: true);
 
@@ -348,6 +348,7 @@ class XeroService
             'Accept: application/json',
         ];
 
+        /** @var array<int, mixed> $options */
         $options = [
             CURLOPT_URL => self::API_BASE_URL . $path,
             CURLOPT_CUSTOMREQUEST => $method,
@@ -370,7 +371,7 @@ class XeroService
         $httpCode = \curl_getinfo(handle: $ch, option: CURLINFO_HTTP_CODE);
         $curlError = \curl_error($ch);
 
-        if ($curlError) throw new \Exception("Xero API curl error: {$curlError}");
+        if ($curlError || !\is_string($response)) throw new \Exception("Xero API curl error: {$curlError}");
 
         $decoded = \json_decode(json: $response, associative: true);
 

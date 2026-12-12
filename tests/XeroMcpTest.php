@@ -92,6 +92,7 @@ final class XeroMcpTest extends TestCase
 
         $shape = XeroMcp::shape(true, [], [$row], '2026-10-11');
         $json = \json_encode($shape);
+        $this->assertIsString($json);
 
         $this->assertSame('(not an email address)', $shape['oldest_orders'][0]['email']);
         foreach (['ignore', '07700900123', 'AB1 2CD', 'Call Sam', '203.0.113.9', 'payer@', 'Gavin', 'gavinpcox'] as $leak) {
